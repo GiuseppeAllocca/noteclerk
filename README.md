@@ -42,7 +42,7 @@ At the top of the vault live the files shared by everything:
 
 | File | What it is for |
 |---|---|
-| Dashboard | One line for each thing you have going on, with deadlines, so you see everything at a glance |
+| Dashboard | One line for each thing you have going on, with deadlines, so you see everything |
 | Index | The front door, from which you reach every area of your life and its contexts |
 | Profile | Who you are and how you like to work, so the agent doesn't have to ask every time |
 | `raw/` | The inbox, where you drop what you haven't sorted yet |
