@@ -42,7 +42,7 @@ At the root of the vault live the files shared by everything.
 
 | File | What it is for |
 |---|---|
-| Dashboard | One line for each thing you have going on, with deadlines, so you see everything at a glance |
+| Dashboard | One line for each thing you have going on, with deadlines, so you see everything |
 | Index | The front door, with a link to each area of your life |
 | `_index.md` | One per area, listing its contexts and their status |
 | Profile | Who you are and how you like to work, so the agent doesn't have to ask every time |
