@@ -2,9 +2,20 @@
   "name": "noteclerk",
   "version": "0.1.0",
   "description": "Your second brain, shaped around you and kept in order by your AI agent.",
-  "author": { "name": "Giuseppe Allocca", "url": "https://github.com/GiuseppeAllocca" },
+  "icon": "./.claude-plugin/icon.jpg",
+  "author": {
+    "name": "Giuseppe Allocca",
+    "url": "https://github.com/GiuseppeAllocca"
+  },
   "homepage": "https://github.com/GiuseppeAllocca/noteclerk",
   "repository": "https://github.com/GiuseppeAllocca/noteclerk",
   "license": "MIT",
-  "keywords": ["second-brain", "obsidian", "markdown", "notes", "pkm", "agent-skills"]
+  "keywords": [
+    "second-brain",
+    "obsidian",
+    "markdown",
+    "notes",
+    "pkm",
+    "agent-skills"
+  ]
 }

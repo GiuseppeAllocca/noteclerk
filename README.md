@@ -1,6 +1,6 @@
-# noteclerk
-
-Your second brain, shaped around you and kept in order by your AI agent.
+<p align="center">
+  <img src="assets/banner.jpg" alt="noteclerk: your second brain, shaped around you and kept in order by your AI agent." width="100%">
+</p>
 
 noteclerk is an [Agent Skill](https://agentskills.io) for people who keep their notes in markdown, with or without Obsidian, and work on them with an AI agent such as Claude, Codex or Antigravity. You write, and the agent acts as a clerk: it keeps track of where each piece of work stands, remembers what is still undecided and keeps everything linked, while touching your own notes only as much as you allow. A short setup at the start adapts the whole thing to you, so a student preparing exams and a developer juggling side projects end up with different vaults built on the same method.
 

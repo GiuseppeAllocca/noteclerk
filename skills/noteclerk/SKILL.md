@@ -126,10 +126,10 @@ Write a log entry only after the changes it describes are done and verified by r
 
 ### Closing a session
 
-When the user wraps up ("that's it for today", "close the session", or similar):
+When the user wraps up ("that's it for today", "close the session", "check, update, save and close", or similar):
 1. Rebuild the session: contexts touched, files changed, decisions taken, decisions still open, new facts about the user. Compare the files actually changed on disk during the session with the ones you remember: this catches notes the user wrote and nobody linked yet.
-2. Check: everything done or decided is written down; no open decision outside its tracker; new notes are linked from a context page; links in touched files work; trackers stay short.
-3. Present one plan: tracker, context log, context page, Dashboard line, area index if a context changed status, vault log if needed. Write after the yes.
+2. Check the files touched: everything done or decided is written down; no open decision outside its tracker; what was written matches the sources it came from; schema rules hold (`author:` on agent notes, names of new files, nothing out of `drafts/` without a yes, non-markdown files untouched, privacy); new notes are linked from a context page; links work; trackers stay short. Propose missing links to files that explain a concept, without writing them.
+3. Present one plan: tracker, context log, context page, Dashboard line, area index if a context changed status, vault log if needed, plus every problem found in step 2 with its proposed fix. Write after the yes, then run the step 2 checks again on the files you wrote.
 4. Propose, without writing, any new fact about the user for their Profile.
 5. Close with a short summary: files touched, files that should have been and were not, what is still open, where to restart.
 
