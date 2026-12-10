@@ -1,6 +1,6 @@
 {
   "name": "noteclerk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your second brain, shaped around you and kept in order by your AI agent.",
   "icon": "./.claude-plugin/icon.jpg",
   "author": {

@@ -12,7 +12,7 @@ Every vault is different. The rules for this vault live in its **schema**, creat
 
 ## 1. Start: find the schema
 
-1. Look for the schema at the vault root, which is the folder you are in or the nearest parent folder that has one: the instruction file of the agent in use (`CLAUDE.md` for Claude, `GEMINI.md` for Gemini CLI) or `AGENTS.md`. If that file only points to another one, read the one it points to.
+1. Look for the schema at the vault root, which is the folder you are in or the nearest parent folder that has one: the instruction file of the agent in use (`CLAUDE.md` for Claude, `GEMINI.md` for Gemini CLI) or `AGENTS.md`. If that file only points to another one, read the one it points to. A file is the schema only if it contains the heading `# Vault schema (noteclerk)`. If none of these files contains it, treat the vault as not set up and leave those files as they are, because they belong to the user or to another tool.
 2. **Schema found**: read it in full before doing anything else in the vault, then follow it.
 3. **No schema**: say in one sentence that the vault is not set up yet and offer to set it up. If the user agrees, or asked for it, read `references/setup.md` and follow it. Never start the setup unless asked.
 4. If the user only asked you to read or explain this skill, explain it and wait until they ask for the setup.
@@ -59,7 +59,8 @@ Explain these in plain language whenever the user meets one for the first time.
 ### Links
 
 - **With Obsidian**, link with `[[Note]]` or `[[Note#Section]]`, and callouts are fine. Link to files that share a name in many contexts, such as `TRACKER.md`, with their full path (`[[wiki/study/Calculus/TRACKER|Tracker]]`). Link to a page of a PDF with `[[File.pdf#page=8|text]]`.
-- **Without Obsidian**, use standard markdown links, `[text](relative/path.md)`. Obsidian updates links when files move; without it you update them yourself, in the same plan as the move. Under **hands off**, list the links inside the user's notes that need fixing and ask for permission for those edits only.
+- **Without Obsidian**, use standard markdown links, `[text](relative/path.md)`.
+- Obsidian updates links only when the user moves a file inside Obsidian. When you move or rename a file, with or without Obsidian, update the links to it yourself, in the same plan as the move. Under **hands off**, list the links inside the user's notes that need fixing and ask for permission for those edits only.
 - Navigation links live in context pages, indexes and maps, not inside notes. Inside a note, link only to a concept that another file explains.
 - After moving or renaming anything, search for broken links.
 - When a note is added to a context, look for files that cover the same concepts, in other contexts too, and **propose** links; the user decides. Inside the user's notes, add them only as the permission allows.
@@ -131,7 +132,7 @@ The tracker holds only the current state. Nothing already in the log is repeated
 
 Write the content first, then the context page, the tracker, the area index and the Dashboard. Then re-read what you wrote, and only when the changes are verified write the context log and, last, the vault log (operations on the vault only). A log entry is never written in the same batch as edits that have not succeeded yet, so the log never claims something that did not happen, and a missing log entry means an operation was not finished.
 
-The context log puts the newest entry on top, because whoever picks up the work next reads only the top, while the vault log is appended at the bottom as a plain history of operations.
+The context log puts the newest entry on top, because whoever picks up the work next reads only the top, while new entries go at the bottom of the vault log, as a plain history of operations.
 
 ### Closing a session
 

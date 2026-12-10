@@ -1,6 +1,6 @@
-# Vault schema
+# Vault schema (noteclerk)
 
-<!-- Written by noteclerk during setup from the user's answers. Replace every {{...}}; delete the comments. Translate the text and the names of the files the user reads (Dashboard, Index, Profile); structural names and front-matter keys and values stay in English. The user can change any rule; the agent changes this file only with a plan and the user's yes. -->
+<!-- Written by noteclerk during setup from the user's answers. Replace every {{...}}; delete the comments. Keep the heading above in English and exactly as it is, because the skill uses it to recognize the schema. Translate the text and the names of the files the user reads (Dashboard, Index, Profile); structural names and front-matter keys and values stay in English. The user can change any rule; the agent changes this file only with a plan and the user's yes. -->
 
 This folder is {{USER_NAME}}'s second brain. The user writes; the agent keeps everything in order with the noteclerk skill, which holds the method. This file holds the choices. When they disagree, this file wins.
 
@@ -30,7 +30,7 @@ wiki/<area>/<context>/        one folder per context
 wiki/maps/                    maps of topics that span several contexts
 ```
 
-Areas: {{AREAS}}. Each area has an `_index.md` with one line per context: `- [[Context page]] — description · status`.
+Areas: {{AREAS}}. Each area has an `_index.md` with one line per context: `- [[Context page]] — description · status` (without Obsidian, a standard markdown link to the context page).
 
 ## Contexts
 

@@ -70,9 +70,9 @@ The other thing it cares about is the state of your work. Open decisions stay in
 
 ## Why you can trust it
 
-Your vault stays a folder of plain markdown files on your computer. noteclerk has no account, no database and no server and sends nothing anywhere, so the only thing that reads your notes is the AI agent you already use, under that agent's own terms. The skill tells the agent to show you a plan before changing anything and to show you any file before deleting it, and only if you choose so does it edit the text of your notes directly. If you ever stop using noteclerk your notes are still ordinary files that any app can open.
+Your vault stays a folder of plain markdown files on your computer. noteclerk has no account, no database and no server, and it sends nothing anywhere, so the only thing that reads your notes is the AI agent you already use, under that agent's own terms. The skill tells the agent to show you a plan before it changes the files it keeps and to show you any file before deleting it, and your own notes are edited without asking only if you allow it. If you ever stop using noteclerk your notes are still ordinary files that any app can open.
 
-You can pick between two modes. Light mode is the default and works as described above, while strict mode adds a safety net for those who want it, with a backup copy before a key file is shortened or anything is deleted and a check afterwards that nothing was lost. You can switch at any time.
+You can pick between two modes. Light mode is the default and works as described above, while strict mode adds a safety net for those who want it, in which the agent saves a backup copy before it shortens a key file or deletes anything and checks afterwards that nothing was lost. You can switch at any time.
 
 ## Install
 
@@ -87,7 +87,7 @@ Type these two commands inside a Claude Code session, not in your system termina
 
 ### Claude app
 
-Open **Customize → Plugins**, add the repository `GiuseppeAllocca/noteclerk` and install noteclerk, which then also shows up in Claude Code on the same account. The agent needs to see your vault, so work in Cowork or connect your vault folder to the chat, because in a web chat without a folder it can only explain and advise.
+Open **Customize → Plugins**, choose **Add marketplace** and type `GiuseppeAllocca/noteclerk`, then install noteclerk from the list. It also shows up in Claude Code on the same account. The agent needs to see your vault, so work in Cowork or connect your vault folder to the chat, because in a web chat without a folder it can only explain and advise.
 
 ### Codex, Antigravity and other agents
 
@@ -113,11 +113,11 @@ Set up my vault with noteclerk
 
 The agent introduces itself, asks a few quick questions in your language (each with a sensible default you can accept with one word), shows you the list of files it will create and writes them only after you approve. The whole thing takes five to eight minutes and ends by proposing your first context. If you already have notes, it then offers to reorganize them into contexts one block at a time, without deleting or rewriting anything, which takes longer and can be stopped whenever you like.
 
-After that the skill stays installed and you just talk to your agent as usual. You can ask where you stand with an exam, drop a PDF in `raw/` and ask to file it, have your notes reviewed against the slides, or say "that's it for today" to have the tracker, the log and the Dashboard brought up to date.
+After that the skill stays installed and you just talk to your agent as usual. You can ask where you stand with an exam, drop a PDF in `raw/` and ask the agent to file it, have your notes reviewed against the slides, or say "that's it for today" to have the tracker, the log and the Dashboard brought up to date.
 
 ## Good to know
 
-Obsidian is optional. With it you get short `[[links]]`, the graph view and links that update themselves when you move a file, and without it the agent uses standard markdown links and updates them for you.
+Obsidian is optional. With it you get short `[[links]]` and the graph view, and without it the agent uses standard markdown links. In both cases the agent fixes the links itself whenever it moves or renames a file, because Obsidian only does that for the files you move inside the app.
 
 If you use Gemini CLI, which reads `GEMINI.md` instead of `AGENTS.md`, the setup keeps your rules in `GEMINI.md`, or makes it point to them if you use several agents. Codex may open a folder that isn't a Git repository as read-only, so give it write access to your vault (this comes from the Codex documentation, and I haven't tested it myself).
 
