@@ -1,3 +1,5 @@
+<!-- Callouts such as > [!info] render in Obsidian; without it, keep them as plain quotes. -->
+
 # Lesson title
 
 > [!info] Lesson n · YYYY-MM-DD

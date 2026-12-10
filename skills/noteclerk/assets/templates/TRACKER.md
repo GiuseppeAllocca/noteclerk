@@ -1,3 +1,5 @@
+<!-- Without Obsidian, turn every [[...]] link into a standard markdown link, [text](path.md). -->
+
 # TRACKER — Context name
 
 > Where things stand. Overwritten, never grows: history goes in the log, the file map in the context page.

@@ -1,9 +1,11 @@
 ---
 type: exam | course | project | topic
 status: active | done | paused
-author: agent
+author: <agent>
 created: YYYY-MM-DD
 ---
+
+<!-- Without Obsidian, turn every [[...]] link into a standard markdown link, [text](path.md). -->
 
 # Context name
 

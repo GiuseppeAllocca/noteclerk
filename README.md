@@ -20,12 +20,17 @@ Every exam, project or topic you care about gets its own folder, called a contex
 
 ```
 your-vault/
+├── CLAUDE.md             the rules (AGENTS.md if you use more agents)
 ├── Dashboard.md          one for the whole vault
 ├── Index.md
 ├── Profile.md
+├── log.md
 ├── raw/
+├── templates/
 └── wiki/
+    ├── maps/
     └── study/
+        ├── _index.md
         └── Calculus/     one folder per context, each with its own
             ├── Calculus.md       context page,
             ├── TRACKER.md        tracker
@@ -33,7 +38,7 @@ your-vault/
             └── your notes...
 ```
 
-At the top of the vault there is one of each of these, shared by everything:
+At the top of the vault live the files shared by everything:
 
 | File | What it is for |
 |---|---|
@@ -41,13 +46,14 @@ At the top of the vault there is one of each of these, shared by everything:
 | Index | The front door, from which you reach every area of your life and its contexts |
 | Profile | Who you are and how you like to work, so the agent doesn't have to ask every time |
 | `raw/` | The inbox, where you drop what you haven't sorted yet |
+| Maps | Pages of links on a topic that spans several contexts, which the agent proposes when it happens |
 
-Inside every context folder, instead, the agent keeps a set of its own, so each exam or project carries its full story with it:
+Inside every context folder the agent keeps a set of its own, so each exam or project carries its full story with it:
 
 | File | What it is for |
 |---|---|
 | Context page | What this context is and where its files are, with the same name as the folder |
-| Tracker | Where you are with it, what is still to decide and the next step |
+| Tracker | Where you are with it, what still needs deciding and the next step |
 | Log | A diary of the work sessions on this context, newest first |
 | `drafts/` and `materials/` | Only when needed: drafts waiting for your approval, and originals such as PDFs kept as they are |
 
@@ -58,6 +64,10 @@ The rules the agent follows in your vault live in a single file at the top, `CLA
 Most second-brain skills, many of them built on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) idea, let the agent write and rewrite the wiki for you. noteclerk starts from the opposite end: the notes are yours, and every note written by an agent says so in an `author:` field. During setup you choose what the agent may do with your notes, from only suggesting changes to editing them freely with every change recorded so it can be undone.
 
 The other thing it cares about is the state of your work. Open decisions stay in the tracker of their context until you close them, so a plan you forgot about doesn't quietly die in some file, and before changing anything the agent shows you a short plan and waits for your yes.
+
+## Why you can trust it
+
+Your vault stays a folder of plain markdown files on your computer. noteclerk has no account, no database and no server, and it sends nothing anywhere: the only thing that reads your notes is the AI agent you already use, under that agent's own terms. Nothing is written without your yes and nothing is deleted before you have seen it, and if you ever stop using noteclerk your notes are still ordinary files that any app can open.
 
 You can pick between two modes. Light mode is the default and works as described above. Strict mode adds a safety net for those who want it: the agent takes a backup before shortening or deleting anything and checks afterwards that nothing was lost. You can switch at any time.
 
