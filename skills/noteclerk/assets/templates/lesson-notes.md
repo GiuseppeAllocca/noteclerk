@@ -10,7 +10,7 @@
 
 ## Topic
 
-> [!definition] Term
+> [!note] Definition: term
 > Definition.
 
 Explanation in your own words.

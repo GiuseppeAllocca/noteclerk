@@ -1,6 +1,6 @@
 # Vault schema
 
-<!-- Written by noteclerk during setup from the user's answers. Replace every {{...}}; delete the comments. Translate file and folder names (Profile.md, log.md, templates/, raw/, backups/) into the vault's language, as for the Dashboard and the Index. The user can change any rule; the agent changes this file only with a plan and the user's yes. -->
+<!-- Written by noteclerk during setup from the user's answers. Replace every {{...}}; delete the comments. Translate the text and the names of the files the user reads (Dashboard, Index, Profile); structural names and front-matter keys and values stay in English. The user can change any rule; the agent changes this file only with a plan and the user's yes. -->
 
 This folder is {{USER_NAME}}'s second brain. The user writes; the agent keeps everything in order with the noteclerk skill, which holds the method. This file holds the choices. When they disagree, this file wins.
 
@@ -18,14 +18,14 @@ Language: {{LANGUAGE}}. Paths are relative to this folder.
 ## Structure
 
 ```
-{{SCHEMA_FILE}}               this schema (CLAUDE.md if Claude is the only agent, else AGENTS.md; pointer files for other agents)
+{{SCHEMA_FILE}}               this schema (CLAUDE.md or GEMINI.md with a single agent, else AGENTS.md with one-line pointer files)
 {{DASHBOARD}}.md              what is in progress, one line per active context
 {{INDEX}}.md                  the front door: the areas and the maps
 log.md                        operations on the vault (imports, moves, new contexts, schema)
 Profile.md                    who the user is
 templates/                    starting pages (not notes)
 raw/                          inbox: material not filed yet
-backups/                      strict mode only: copies made before shortening or deleting; only the user deletes them
+backups/                      strict mode only, created when first needed: copies made before shortening or deleting; only the user deletes them <!-- remove this line in light mode -->
 wiki/<area>/<context>/        one folder per context
 wiki/maps/                    maps of topics that span several contexts
 ```
@@ -34,7 +34,7 @@ Areas: {{AREAS}}. Each area has an `_index.md` with one line per context: `- [[C
 
 ## Contexts
 
-A context is an exam, a course, a project or a topic. Everything about it lives in its folder, and the folder does not move.
+A context is an exam, a course, a project or a topic. Everything about it lives in its folder, which moves only with a plan that updates every link to it.
 - **Context page**: same name as the folder; says what it is and its status: `active`, `done`, `paused`. An active context links its tracker and log.
 - **Tracker** (`TRACKER.md`): where things stand, open decisions and commitments, next steps. Overwritten, never grows.
 - **Log** (`Log <Context>.md`): one entry per session, newest first.
@@ -42,11 +42,11 @@ A context is an exam, a course, a project or a topic. Everything about it lives 
 
 ## Rules
 
-1. Notes without `author:` belong to the user and follow the permission above. Agent notes carry `author: <agent>`.
-2. Plan before writing, one yes per plan; deletions one at a time, each with its own yes.
+1. Structure files (Dashboard, indexes, Profile, trackers, logs, context pages, maps, this schema) are kept by the agent through the plan, whatever the note permission; the Profile is only ever changed after the user's yes. Notes without `author:` belong to the user and follow the permission above; agent notes carry `author: <agent>`. Front-matter keys and values stay in English.
+2. Plan before writing, one yes per plan, except edits to the user's notes when the permission is "go ahead"; deletions one at a time, each with its own yes.
 3. Navigation links live in context pages, indexes and maps, not inside notes.
 4. Files in `raw/` are not used for answers until they are filed.
-5. Non-markdown files are originals: never modified.
+5. Originals in `materials/` are never modified.
 6. New file names: readable, no emoji, no `# | ^ : %% [[ ]]`; dated files as `YYYY-MM-DD Title.md`; dates always `YYYY-MM-DD`.
 7. Open decisions live in the context's tracker until closed.
-8. At the end of a session: update tracker, log and Dashboard line of each context touched, and list the files touched.
+8. At the end of a session, update the tracker, context page, context log and Dashboard line of each context touched (plus the area index if a status changed and the vault log for operations on the vault), and list the files touched.

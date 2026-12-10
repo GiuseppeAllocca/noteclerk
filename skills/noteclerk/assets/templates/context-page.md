@@ -15,7 +15,7 @@ A few lines on what this is.
 
 ## Working files
 
-- Status: [[TRACKER]]
+- Status: [[wiki/area/Context name/TRACKER|Tracker]]
 - Log: [[Log Context name]] — newest first
 
 ## Map
