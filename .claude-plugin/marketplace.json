@@ -1,0 +1,12 @@
+{
+  "name": "noteclerk",
+  "description": "noteclerk: a second brain kept in order by your AI agent",
+  "owner": { "name": "Giuseppe Allocca", "url": "https://github.com/GiuseppeAllocca" },
+  "plugins": [
+    {
+      "name": "noteclerk",
+      "source": "./",
+      "description": "Your second brain, shaped around you and kept in order by your AI agent."
+    }
+  ]
+}
