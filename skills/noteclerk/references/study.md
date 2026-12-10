@@ -19,7 +19,7 @@ A formula or an exercise with a numeric result is checked with a small calculati
 - With sources in the context: correct only what contradicts them, and cite the page or slide for each correction.
 - What the user added and the sources do not cover stays: point it out as "not in the sources" in chat, and mark it in the note only as the note permission allows. If you think an addition is wrong, say so as a doubt, without changing it.
 - Without sources: say so first. You can check consistency; anything from general knowledge must be declared as yours.
-- Apply corrections according to the note permission in the schema, in small blocks, changing the user's text as little as possible. For each correction show how it is written, how you would change it and why (under "go ahead", record the same three things in the context log instead).
+- Apply corrections according to the note permission in the schema, in small blocks, changing the user's text as little as possible. For each correction show the current text, your proposed version and why (under "go ahead", record the same three things in the context log instead).
 
 ## Lesson notes
 

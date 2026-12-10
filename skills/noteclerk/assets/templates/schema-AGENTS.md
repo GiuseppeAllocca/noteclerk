@@ -22,7 +22,7 @@ Language: {{LANGUAGE}}. Paths are relative to this folder.
 {{DASHBOARD}}.md              what is in progress, one line per active context
 {{INDEX}}.md                  the front door: the areas and the maps
 log.md                        operations on the vault (imports, moves, new contexts, schema)
-Profile.md                    who the user is
+{{PROFILE}}.md                who the user is
 templates/                    starting pages (not notes)
 raw/                          inbox: material not filed yet
 backups/                      strict mode only, created when first needed: copies made before shortening or deleting; only the user deletes them <!-- remove this line in light mode -->
@@ -42,7 +42,7 @@ A context is an exam, a course, a project or a topic. Everything about it lives 
 
 ## Rules
 
-1. Structure files (Dashboard, indexes, Profile, trackers, logs, context pages, maps, this schema) are kept by the agent through the plan, whatever the note permission; the Profile is only ever changed after the user's yes. Notes without `author:` belong to the user and follow the permission above; agent notes carry `author: <agent>`. Front-matter keys and values stay in English.
+1. Structure files (Dashboard, indexes, trackers, logs, context pages, maps, this schema) are kept by the agent through the plan, whatever the note permission. The Profile belongs to the user and changes only after the user's yes. Notes without `author:` belong to the user and follow the permission above; agent notes carry `author: <agent>`. Front-matter keys and values stay in English.
 2. Plan before writing, one yes per plan, except edits to the user's notes when the permission is "go ahead"; deletions one at a time, each with its own yes.
 3. Navigation links live in context pages, indexes and maps, not inside notes.
 4. Files in `raw/` are not used for answers until they are filed.

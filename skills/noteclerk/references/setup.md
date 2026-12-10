@@ -39,7 +39,7 @@ Keep the answer to question 2: it becomes the first context at the end. From the
 | 2 | Do you study? Proposed from the Profile | as proposed | turns on the study module (`references/study.md`: sources, checked numbers, note review) and the lesson-notes template |
 | 3 | Do you use Obsidian? Say what you saw in step 0 | yes if `.obsidian/` exists, else no | `[[Note]]` links and callouts, or standard markdown links |
 | 4 | Your notes are the files you write; the Dashboard, trackers and logs are mine to keep, always through a plan you approve. May I edit your notes? **Hands off**: I never touch them and only suggest changes. **Ask first**: I show you each change and edit only after your yes. **Go ahead**: I edit them myself and record every change so you can undo it, but I still ask before deleting a note | ask first | the note permission in the schema |
-| 5 | How careful should I be with the files I keep? **Light**: I show you a plan before changing anything. **Strict**: on top of that, I ask you to close the files in your editor before I write, I check each file after writing, and before shortening or deleting anything I save a backup copy; slower but safer. You can switch any time | light | the mode in the schema |
+| 5 | How careful should I be with the files I keep? **Light**: I show you a plan before changing anything. **Strict**: on top of that, I ask you to close the files in your editor before I write, I check each file after writing, and before shortening a key file or deleting anything I save a backup copy; slower but safer. You can switch any time | light | the mode in the schema |
 | 6 | Which AI agents will you use with this vault? (Claude, Codex, Gemini, others) | only the current one | where the schema lives. **One agent**: only the file that agent reads on its own, which is `CLAUDE.md` for Claude, `AGENTS.md` for Codex and Antigravity, `GEMINI.md` for Gemini CLI. Tell the user: "If one day you add another agent, ask me and I'll move the rules to `AGENTS.md`, which every agent can read." **More agents**: the schema in `AGENTS.md`, plus a one-line pointer file (`@AGENTS.md`) for each agent that reads a different file (`CLAUDE.md` for Claude, `GEMINI.md` for Gemini CLI) |
 
 If Obsidian is not used, add once, without insisting: "Obsidian is free, and with short links and the graph view your vault works better. Install it whenever you like and I'll adapt the links."
@@ -65,6 +65,7 @@ Show the list with one plain sentence each, adapted to their answers and languag
 - **`wiki/maps/`**: pages of links on topics that span several contexts, which I propose when it happens.
 - **Templates**: ready-made starting pages for new files.
 - **Schema** (`CLAUDE.md`, `AGENTS.md` or `GEMINI.md`, as chosen, plus pointer files for other agents): the rules I follow in your vault, the ones you just chose. You can change them whenever you like.
+- **`backups/`**, in strict mode only, created the first time I need it: copies I make before shortening a key file or deleting anything. Only you delete them.
 
 **Created later, for each context** (an exam, a project, a topic)
 - **A folder** where everything about it lives.
@@ -72,7 +73,6 @@ Show the list with one plain sentence each, adapted to their answers and languag
 - **Tracker**: where you stand, what still needs deciding, the next step.
 - **Context log**: the diary of your work sessions, newest first.
 - **`drafts/` and `materials/`**, only when needed: drafts waiting for your approval, and originals such as PDFs kept as they are.
-- **`backups/`**, in strict mode only, the first time I need it: copies I make before shortening or deleting anything. Only you delete them.
 
 ## 6. Plan, yes, write
 
@@ -83,7 +83,7 @@ Show the list with one plain sentence each, adapted to their answers and languag
 |---|---|
 | `schema-AGENTS.md` | the schema at the root, every `{{...}}` filled with the answers: `CLAUDE.md` if Claude is the only agent, `GEMINI.md` if Gemini CLI is the only agent, otherwise `AGENTS.md` (see question 6) |
 | `schema-CLAUDE.md` | `CLAUDE.md` at the root (one line, `@AGENTS.md`), only when the schema is in `AGENTS.md` and Claude is among the agents. Create `GEMINI.md` the same way for Gemini CLI |
-| `Dashboard.md`, `Index.md`, `Profile.md` | the same files at the root, with `Profile.md` filled from step 2 and `{{SCHEMA_FILE}}` in `Index.md` replaced by the schema's file name |
+| `Dashboard.md`, `Index.md`, `Profile.md` | the same files at the root, with `Profile.md` filled from step 2 and `{{SCHEMA_FILE}}` in `Index.md` replaced by the schema's file name (fill `{{PROFILE}}`, `{{DASHBOARD}}` and `{{INDEX}}` in the schema with the translated names) |
 | `vault-log.md` | `log.md` at the root, with the first entry listing every file created |
 | `area-index.md` | `wiki/<area>/_index.md`, one per area chosen |
 | `context-page.md`, `TRACKER.md`, `Log.md` | copied into `templates/`, for new contexts |

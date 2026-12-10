@@ -40,7 +40,7 @@ Explain these in plain language whenever the user meets one for the first time.
 
 ### Who owns a note
 
-- The vault has two kinds of files. **Structure files** (Dashboard, indexes, Profile, trackers, logs, context pages, maps, the schema) are kept by you, always through the plan below, whatever the note permission. **Notes** are everything else; a note written by an agent has `author: <agent>` in its front matter (`author: claude`, `author: gemini`), and a note without it belongs to the user. The Profile belongs to the user too: you only propose additions.
+- The vault has two kinds of files. **Structure files** (Dashboard, indexes, trackers, logs, context pages, maps, the schema) are kept by you, always through the plan below, whatever the note permission. **Notes** are everything else; a note written by an agent has `author: <agent>` in its front matter (`author: claude`, `author: gemini`), and a note without it belongs to the user. The Profile belongs to the user: you only propose additions, and write them after the user's yes.
 - What you may do with the user's notes depends on the permission in the schema:
   - **hands off**: never edit them, and suggest changes in chat;
   - **ask first**: for each change show the current text, your proposed version and why, and write only after the user says yes;
@@ -136,7 +136,7 @@ The context log puts the newest entry on top, because whoever picks up the work 
 ### Closing a session
 
 When the user wraps up ("that's it for today", "close the session", "check, update, save and close", or similar):
-1. Reconstruct the session: contexts touched, files changed, decisions made, decisions still open, new facts about the user. Compare the files actually changed on disk during the session with the ones you remember, which catches notes the user wrote and nobody has linked yet.
+1. Reconstruct the session: contexts touched, files changed, decisions made, decisions still open, new facts about the user. Compare the files actually changed on disk during the session with the ones you remember, which catches notes the user wrote that nobody has linked yet.
 2. Check the files touched. Everything done or decided is written down, no open decision sits outside its tracker, and what was written matches the sources it came from. Schema rules hold (`author:` on agent notes, names of new files, nothing out of `drafts/` without approval, originals untouched, privacy). New notes are linked from a context page, links work and trackers stay short. Propose missing links to files that explain a concept, without adding them.
 3. Present one plan with the tracker, context log, context page, Dashboard line, area index if a context changed status and vault log if needed, plus every problem found in step 2 with its proposed fix. Write in the order above after approval, then run the step 2 checks again on the files you wrote.
 4. Propose, without writing it, any new fact about the user for their Profile.

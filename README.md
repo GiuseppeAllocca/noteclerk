@@ -2,13 +2,13 @@
   <img src="assets/banner.jpg" alt="noteclerk, your second brain shaped around you and kept in order by your AI agent" width="100%">
 </p>
 
-noteclerk is an [Agent Skill](https://agentskills.io) for people who keep their notes in markdown, with or without Obsidian, and work on them with an AI agent such as Claude, Codex or Antigravity. You write, and the agent acts as a clerk that keeps track of where each piece of work stands, remembers what is still undecided and keeps everything linked, touching your own notes only as much as you allow. A short setup at the start adapts the whole thing to you, so a student preparing for exams and a developer juggling side projects end up with different vaults built on the same method.
+noteclerk is an [Agent Skill](https://agentskills.io) for people who keep their notes in markdown, with or without Obsidian, and work on them with an AI agent such as Claude, Codex or Antigravity. You write, and the agent acts as a clerk that keeps track of where each piece of work stands, remembers what is still undecided and keeps everything linked, touching your own notes only as much as you allow. A short setup at the start adapts the whole thing to you, so a student preparing for exams and a developer working on side projects end up with different vaults built on the same method.
 
 ## What it looks like
 
 Say you come back from a lecture with the slides already in your exam folder, and you add your notes next to them.
 
-> **You:** I finished lecture 5 and here are my notes, update everything.
+> **You:** I finished lecture 5 and here are my notes. Update everything, please.
 >
 > **Agent:** I checked your notes against the slides and found two points that conflict with slide 14, which I'd correct. Your paragraph on the second example isn't in the slides, so I'd keep it as it is and point it out as "not in the sources". I'd also link the new note from the exam page, mark lecture 5 as done in the tracker and add one open decision (exercises before or after lecture 6?), write today's entry in the session log and update your Dashboard line. Shall I go ahead?
 
@@ -66,11 +66,11 @@ The main rules the agent follows live in one file at the root of the vault, `CLA
 
 Most second-brain skills, many of them built on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) idea, let the agent write and rewrite the wiki for you. noteclerk takes the opposite approach, because the notes are yours and every note written by an agent says so in an `author:` line at the top. During setup you choose what the agent may do with your notes, from only suggesting changes to editing them freely with every change recorded in the log so it can be undone.
 
-The other thing it cares about is the state of your work. Open decisions stay in their context's tracker until you close them, so an idea you forgot about doesn't quietly die in some file, and before changing the files it keeps the agent shows you a short plan and waits for your approval.
+The other thing it cares about is the state of your work. Open decisions stay in their context's tracker until you close them, so an idea you forgot about doesn't quietly die in some file, and before changing the files it keeps, the agent shows you a short plan and waits for your approval.
 
 ## Why you can trust it
 
-Your vault stays a folder of plain markdown files on your computer. noteclerk has no account, no database and no server and sends nothing anywhere, so the only thing that reads your notes is the AI agent you already use, under that agent's own terms. The skill tells the agent to ask before writing and to show you anything before deleting it, unless you chose to let it edit your notes freely, and if you ever stop using noteclerk your notes are still ordinary files that any app can open.
+Your vault stays a folder of plain markdown files on your computer. noteclerk has no account, no database and no server and sends nothing anywhere, so the only thing that reads your notes is the AI agent you already use, under that agent's own terms. The skill tells the agent to show you a plan before changing anything and to show you any file before deleting it, and only if you choose so does it edit the text of your notes directly. If you ever stop using noteclerk your notes are still ordinary files that any app can open.
 
 You can pick between two modes. Light mode is the default and works as described above, while strict mode adds a safety net for those who want it, with a backup copy before a key file is shortened or anything is deleted and a check afterwards that nothing was lost. You can switch at any time.
 
@@ -111,7 +111,7 @@ Open your agent in the folder you want to use as a vault, either an empty one or
 Set up my vault with noteclerk
 ```
 
-The agent introduces itself, asks a few quick questions in your language (each with a sensible default you can accept with one word), shows you the list of files it will create and writes them only after you approve. The whole thing takes five to eight minutes and ends with your first context. If you already have notes, it then offers to reorganize them into contexts one block at a time, without deleting or rewriting anything, which takes longer and can be stopped whenever you like.
+The agent introduces itself, asks a few quick questions in your language (each with a sensible default you can accept with one word), shows you the list of files it will create and writes them only after you approve. The whole thing takes five to eight minutes and ends by proposing your first context. If you already have notes, it then offers to reorganize them into contexts one block at a time, without deleting or rewriting anything, which takes longer and can be stopped whenever you like.
 
 After that the skill stays installed and you just talk to your agent as usual. You can ask where you stand with an exam, drop a PDF in `raw/` and ask to file it, have your notes reviewed against the slides, or say "that's it for today" to have the tracker, the log and the Dashboard brought up to date.
 
@@ -119,7 +119,7 @@ After that the skill stays installed and you just talk to your agent as usual. Y
 
 Obsidian is optional. With it you get short `[[links]]`, the graph view and links that update themselves when you move a file, and without it the agent uses standard markdown links and updates them for you.
 
-If you use Gemini CLI, which reads `GEMINI.md` instead of `AGENTS.md`, the setup creates a one-line `GEMINI.md` that points to your rules. Codex may open a folder that isn't a Git repository as read-only, so give it write access to your vault (this comes from the Codex documentation, and I haven't tested it myself).
+If you use Gemini CLI, which reads `GEMINI.md` instead of `AGENTS.md`, the setup keeps your rules in `GEMINI.md`, or makes it point to them if you use several agents. Codex may open a folder that isn't a Git repository as read-only, so give it write access to your vault (this comes from the Codex documentation, and I haven't tested it myself).
 
 A weekly check of the whole vault, with a script that finds broken links, forgotten decisions and stale files, is planned for the next version.
 

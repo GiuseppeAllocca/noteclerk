@@ -19,6 +19,8 @@
 |---|---|---|---|
 | 1 | | | ⬜ |
 
+<!-- status: ⬜ to do · 🔄 in progress · ✅ done -->
+
 ## Where to restart
 
 -
