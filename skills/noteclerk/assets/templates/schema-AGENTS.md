@@ -17,6 +17,8 @@ Language: {{LANGUAGE}}. Paths are relative to this folder.
 
 ## Structure
 
+<!-- For a vault set up in place, describe the user's own folders and files here instead: where contexts live, and which of their pages act as Dashboard, Index, inbox, templates and closing skill. Leave out what was not created, and add: "The user's own rules in this file win over this schema." -->
+
 ```
 {{SCHEMA_FILE}}               this schema (CLAUDE.md or GEMINI.md with a single agent, else AGENTS.md with one-line pointer files)
 {{DASHBOARD}}.md              what is in progress, one line per active context

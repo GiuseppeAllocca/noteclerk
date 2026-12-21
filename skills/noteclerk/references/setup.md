@@ -13,7 +13,17 @@ Read this only when the vault has no schema and the user agreed to set it up. Ne
 
 Look at the folder you are in, without changing anything. If you are not in any folder, ask where the vault should live.
 - Empty or almost empty: **new vault**.
-- Notes already there: **existing vault**. Count the files, note the folder structure, look for `.obsidian/` (Obsidian in use), for an existing instructions file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), for a file about the user, and for files that have the same name as one noteclerk would create (`Dashboard.md`, `Index.md`, `log.md`, `templates/`, `raw/`).
+- Notes already there: **existing vault**. Read enough to tell which of the two kinds below it is. Count the files, note the folder structure, look for `.obsidian/` (Obsidian in use), for an existing instructions file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), for a file about the user, and for files that have the same name as one noteclerk would create (`Dashboard.md`, `Index.md`, `log.md`, `templates/`, `raw/`).
+
+An existing vault is **organized** if it has at least one of these: its own rules for an agent, an index or a status page the user keeps, a skill for closing sessions (look in `.claude/skills/` and `.agents/skills/` too), scripts or queries that rely on folder paths, or a recognizable method such as PARA, a Zettelkasten or daily notes. Otherwise it is **messy**, and the steps below apply as they are.
+
+### An organized vault: is noteclerk worth it?
+
+Answer this before asking any question or showing any plan, even if the user asked for the whole plan at once. Say in a few lines what the vault already does well (state of the work, open decisions, closing a session, inbox, checks), what noteclerk would add that is really missing, and then recommend one of these, saying why:
+
+- **Keep what you have.** The right answer when the vault already covers state, decisions and closing, or when nothing in it has a next step, a deadline or an open decision, as in a collection of ideas or reference notes. Say plainly that noteclerk would add little or duplicate what is there, offer at most two small improvements to the user's own system, and stop. Go on only if the user still wants it.
+- **Add in place.** The right answer when there is ongoing work whose state is not kept anywhere. Nothing moves; you add only the missing files next to what exists. Follow "Setting up in place" in section 6.
+- **Reorganize into noteclerk's folders.** Only if the user asks for it. Say first which links, queries, scripts and habits it would break.
 
 ## 1. Introduction (three lines)
 
@@ -28,6 +38,8 @@ Ask: **"Do you already have a file or a text about yourself I can read (who you 
   1. Who are you and what do you do?
   2. What are you working on right now?
   3. How do you like me to work with you? (short or detailed, formal or casual)
+
+Never take the user's name from their account, the computer or a file path: use the name they give you, or leave it out.
 
 Keep the answer to question 2: it becomes the first context at the end. From these answers, **propose** the areas of life and whether the study module is needed, so the user only confirms.
 
@@ -94,11 +106,23 @@ Also create the empty folders `raw/` and `wiki/maps/`. The `backups/` folder is 
 
 3. Re-read what you wrote and check that every link resolves. If the noteclerk-check skill is installed, run its script: a vault just set up should give no findings about the files you created, so fix any that appear, then write today's date in "Last vault check" at the top of the Dashboard.
 
-## 7. Reorganizing an existing vault
+### Setting up in place
 
-Right after setup, in the same session, if the vault already had notes:
+For an organized vault the plan above changes as follows.
+
+- **Nothing of the user's changes.** No note, folder, script or skill is moved, renamed or edited. The only file of theirs you may add to is the rules file, where the schema goes below their rules; if the two disagree, their rules win, and the schema says so.
+- **Areas are their folders.** Put `_index.md` inside the existing folders that hold ongoing work (for example `1 Projects/_index.md`) and skip the others.
+- **Contexts are their folders or notes too**, but only where there is a next step, a deadline or an open decision. The main note is the context page as it is, with no front matter added: its line in `_index.md` carries the status as the very last word, after any other link (`- [[Client 1]] — client · active`). Next to it add a tracker and a log. When several contexts are single notes in one folder, name the files after the note (`TRACKER Client 1.md`, `Log Client 1.md`).
+- **Reuse, never duplicate.** If they have an inbox, an index, a status page, templates, a diary or a page about themselves, write its name in the schema in place of noteclerk's and do not create another. Ask before you start keeping a page the user keeps today, such as a status page; if they prefer to keep it, propose its changes instead of writing them.
+- **Their way of closing stays.** If they have a skill or a rule for closing a session, the schema names it and you follow it, adding only the tracker and the log.
+- Describe the real structure in the schema, with their folder names in place of `wiki/<area>/<context>/`, and leave out what you did not create.
+- State the total: how many files you add, and that none of theirs moves.
+
+## 7. Reorganizing a messy vault
+
+Right after setup, in the same session, if the vault already had notes in no particular order (or the user asked for a full reorganization):
 1. Warn first: "Your vault has about N files, so reorganizing takes longer than the setup. We can do it now in blocks, and stop whenever you like."
-2. Propose a mapping, one context at a time, saying which existing folders and notes become which contexts. Nothing is rewritten, and notes keep their names and content.
+2. Propose a mapping, one context at a time, saying which existing folders and notes become which contexts. Make a context only where there is a next step, a deadline or an open decision, and leave the other notes where they are. Nothing is rewritten, and notes keep their names and content.
 3. For each block, show a plan (moves, new context page, tracker, links to update), wait for the yes, then do the moves with the links updated in the same block. Never delete anything. In strict mode, put a zip of the folders involved in `backups/` before the first block.
 4. Record each block in the vault log, then run the noteclerk-check script again, if it is installed, to catch the links broken by the moves.
 

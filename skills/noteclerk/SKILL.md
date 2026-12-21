@@ -14,7 +14,7 @@ Every vault is different. The rules for this vault live in its **schema**, creat
 
 1. Look for the schema at the vault root, which is the folder you are in or the nearest parent folder that has one: the instruction file of the agent in use (`CLAUDE.md` for Claude, `GEMINI.md` for Gemini CLI) or `AGENTS.md`. If that file only points to another one, read the one it points to. A file is the schema only if it contains the heading `# Vault schema (noteclerk)`; version 0.1.0 wrote `# Vault schema`, sometimes translated, so a file with that title that says it works with the noteclerk skill is the schema too, and you propose updating the heading. If none of these files contains it, treat the vault as not set up and leave those files as they are, because they belong to the user or to another tool.
 2. **Schema found**: read it in full before doing anything else in the vault, then follow it.
-3. **No schema**: do what the user asked without applying these rules, and say once, in one sentence, that noteclerk is not set up here and that you can set it up. If the user agrees, or asked for it, read `references/setup.md` and follow it. If you cannot read that file, or the templates, say so and stop instead of improvising a structure. Never start the setup unless asked.
+3. **No schema**: do what the user asked without applying these rules. If the folder has its own rules, status page or closing skill, follow those and do not mention noteclerk at all; otherwise say once, in one sentence, that noteclerk is not set up here and that you can set it up. If the user agrees, or asked for it, read `references/setup.md` and follow it. If you cannot read that file, or the templates, say so and stop instead of improvising a structure. Never start the setup unless asked.
 4. If the user only asked you to read or explain this skill, explain it and wait until they ask for the setup.
 
 ## 2. The building blocks
@@ -25,7 +25,7 @@ Explain these in plain language whenever the user meets one for the first time.
 |---|---|
 | **Context** | One folder per exam, course, project or topic. Everything about it lives there. |
 | **Context page** | Says what the context is and where its files are. Same name as the folder. |
-| **Tracker** (`TRACKER.md`) | Where you stand, what still needs deciding, the next step. Updated in place, never grows. |
+| **Tracker** (`TRACKER.md`, or `TRACKER <Note>.md` when the context is a single note in a shared folder) | Where you stand, what still needs deciding, the next step. Updated in place, never grows. |
 | **Context log** | The diary of work sessions on that context, newest first. History lives here, not in the tracker. |
 | **Dashboard** | One line per active context, with deadlines, plus things that have no context yet. The first place to look. |
 | **Index** | The front door, with links to each area's index, the Dashboard, the maps, the schema and the vault log. |
@@ -100,7 +100,7 @@ About contexts:
 
 ### Creating a context
 
-When the user starts something new (an exam, a project, a topic), propose in one plan the folder `wiki/<area>/<context>/`, its context page, tracker and log from the templates, a line in the area index, a line in the Dashboard and an entry in the vault log.
+When the user starts something new (an exam, a project, a topic), propose in one plan the folder `wiki/<area>/<context>/`, its context page, tracker and log from the templates, a line in the area index, a line in the Dashboard and an entry in the vault log. If the vault was set up in place, the schema describes the user's own folders: create the context there, following their structure, and move nothing.
 
 ### Finding something
 

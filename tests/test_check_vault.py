@@ -137,6 +137,42 @@ class VaultTest(unittest.TestCase):
         self.assertIn("Findings: 1\n", out)
         self.assertIn("2026-12-01 has passed: Calculus", out)
 
+    def test_vault_set_up_in_place(self):
+        """The user's own folders and notes, untouched, with only the missing files added next to them."""
+        self.build()
+        import shutil
+        shutil.rmtree(self.root / "wiki")
+        tracker = "# TRACKER\n\n> Last updated: %s.\n\n- [ ] 2026-12-20 Which one?\n" % TODAY
+        self.write("1 Projects/_index.md", "- [[Kitchen]] — renovation · active\n")
+        self.write("1 Projects/Kitchen/Kitchen.md", "# Kitchen\n\n[[Quotes]]\n")
+        self.write("1 Projects/Kitchen/Quotes.md", "x\n")
+        self.write("1 Projects/Kitchen/TRACKER.md", tracker)
+        self.write("Clients/_index.md", "- [[Client 1]] — negotiation · active\n- [[Client 2]] — negotiation · active\n")
+        for n in "12":
+            self.write("Clients/Client %s.md" % n, "---\nstage: negotiation\n---\nx\n")
+            self.write("Clients/TRACKER Client %s.md" % n, tracker)
+            self.write("Clients/Log Client %s.md" % n, "# Log\n\n## %s — Call\n" % TODAY)
+        self.write("Templates/Daily.md", "[[placeholder]] YYYY-MM-DD\n")
+        self.write("Index.md", "[[1 Projects/_index|Projects]] [[Clients/_index|Clients]]\n")
+        self.write("Dashboard.md", "> Last updated: %s.\n\n- [[Kitchen]]\n- [[Client 1]]\n- [[Client 2]]\n" % TODAY)
+        out = self.check()
+        self.assertIn("3 contexts (3 active)", out)
+        self.assertIn("Findings: 0\n", out)
+        # the user's own index, older and with only links, is not taken for the status page
+        self.write("Dashboard.md", "> Last updated: %s.\n\n- [[Kitchen]] quotes\n- [[Client 1]]: see [[Quotes]]\n" % TODAY)
+        self.write("Home.md", "2026-12-01\n\n- [Kitchen](1%20Projects/Kitchen/Kitchen.md)\n- [[Client 1]]\n- [[Client 2]]\n")
+        out = self.check()
+        self.assertIn("Dashboard.md: no line for Client 2", out)
+        self.assertNotIn("Home.md", out)
+        (self.root / "Home.md").unlink()
+        self.write("Dashboard.md", "> Last updated: %s.\n\n- [[Kitchen]]\n- [[Client 1]]\n- [[Client 2]]\n" % TODAY)
+        self.edit("Clients/TRACKER Client 2.md", "2026-12-20", "2026-11-20")
+        self.write("Clients/Log Client 1.md", "# Log\n\n## 2026-12-30 — Call\n")
+        out = self.check()
+        self.assertIn("Clients/TRACKER Client 2.md:5: open for 31 days", out)
+        self.assertIn("Clients/TRACKER Client 1.md: updated on", out)
+        self.assertIn("Findings: 2\n", out)
+
     def test_vault_without_contexts(self):
         self.build()
         for f in ("Calculus.md", "TRACKER.md", "Log Calculus.md"):

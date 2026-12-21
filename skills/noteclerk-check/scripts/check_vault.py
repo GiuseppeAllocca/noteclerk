@@ -116,7 +116,7 @@ class Vault:
                 self.by_path[key(alias)] = f
                 self.by_name[key(alias.rsplit("/", 1)[-1])].append(f)
         self.notes = [f for f in self.files
-                      if f.lower().endswith(".md") and not f.startswith(("templates/", "backups/"))]
+                      if f.lower().endswith(".md") and not key(f).startswith(("templates/", "backups/"))]
         for f in self.notes:
             try:
                 self.text[f] = (root / f).read_text(encoding="utf-8-sig", errors="replace")
@@ -203,25 +203,27 @@ class Vault:
 
     def is_kept(self, f):
         """Files the agent keeps, as opposed to the user's notes."""
-        return (f in self.contexts or f in self.front or is_log(f) or f.startswith("wiki/maps/")
-                or os.path.basename(f) in ("_index.md", "TRACKER.md"))
+        if f in self.contexts:  # in a vault set up in place, the page is a note of the user, without a status
+            return "status" in front_matter(self.text[f])
+        return (f in self.front or is_log(f) or f.startswith("wiki/maps/")
+                or os.path.basename(f) in ("_index.md", "TRACKER.md") or os.path.basename(f).startswith("TRACKER "))
 
     def read_contexts(self):
-        if "wiki" not in self.folders:
-            self.add("setup", "wiki/", 0, "folder not found, so no context was checked")
+        if not any(f.endswith("/_index.md") for f in self.notes):
+            self.add("setup", "_index.md", 0, "no area has one, so no context was checked")
         for f in self.notes:
             if "/" not in f and any(t[0].endswith("/_index.md") for _, t, _ in self.links(f, self.plain[f]) if t):
                 self.front.add(f)
-            if not (f.startswith("wiki/") and f.endswith("/_index.md")):
+            if not f.endswith("/_index.md"):
                 continue
             for n, line in enumerate(self.plain[f].split("\n"), 1):
                 targets = next((t for _, t, _ in self.links(f, line)), []) if re.match(r"\s*[-*] ", line) else []
                 if len(targets) != 1 or targets[0] not in self.text or targets[0].endswith("/_index.md"):
                     continue  # a broken link is reported by check_links
                 page = targets[0]
-                status = front_matter(self.text[page]).get("status", "")
-                self.contexts[page] = status
                 listed = re.search(r"\b(active|done|paused)\W*$", line)
+                status = front_matter(self.text[page]).get("status") or (listed.group(1) if listed else "")
+                self.contexts[page] = status
                 if status not in STATUSES:
                     self.add("state", page, 0, "the status is %s, it should be active, done or paused"
                              % ("“%s”" % status if status else "missing"))
@@ -238,6 +240,9 @@ class Vault:
         for page, status in self.contexts.items():
             home = os.path.dirname(page)
             tracker = home + "/TRACKER.md"
+            own = "%s/TRACKER %s.md" % (home, stem(page))  # a context that is one note in a shared folder
+            if own in self.text:
+                tracker = own
             if tracker not in self.text:
                 if status == "active":
                     self.add("state", page, 0, "active, but it has no TRACKER.md")
@@ -257,6 +262,7 @@ class Vault:
                     self.add("decision", tracker, n, "open for %d days: %s" % (self.age(date), what))
             date = self.updated[page] = first_date(text)
             entries = [d for f in self.notes if os.path.dirname(f) == home and is_log(f)
+                       and (tracker != own or key(stem(f)) == key("Log " + stem(page)))
                        for d in map(to_date, re.findall(r"^## \W*(\d{4}-\d{2}-\d{2})", self.plain[f], re.M)) if d]
             if not date:
                 self.add("state", tracker, 0, "no date of last update at the top")
@@ -269,6 +275,7 @@ class Vault:
             # the hour is for copied or cloned vaults, where every file gets the same recent date
             changed = [f for f in self.notes if date and f.startswith(home + "/") and not self.is_kept(f)
                        and "/materials/" not in f and not (inner and f.startswith(inner))
+                       and (tracker != own or f == page)
                        and dt.date.fromtimestamp(mtime(f)) > date and mtime(f) > mtime(tracker) + 3600]
             if changed:
                 self.add("state", tracker, 0, "updated on %s, but %d of the notes changed later (%s)"
@@ -294,7 +301,11 @@ class Vault:
             if active:
                 self.add("state", "Dashboard", 0, "none of the %d active contexts has a line in it" % len(active))
             return
-        f = max(rows, key=lambda name: (any(len(row) > 1 for _, row in rows[name].values()), len(rows[name])))
+        # a line with only the link is an index of the user's, not a Dashboard
+        f = max(rows, key=lambda name: (any(len(row) > 1 for _, row in rows[name].values()),
+                                        sum(bool(re.search(r"\w", re.sub(r"\[\[.*?\]\]|\[[^\]]*\]\([^)]*\)", "", row[0])))
+                                            for _, row in rows[name].values()),
+                                        len(rows[name])))
         self.front.add(f)
         date = first_date(self.plain[f])
         for page in active:
@@ -411,7 +422,7 @@ def main():
           % (root, len(vault.notes), len(vault.contexts), active, len(found),
              ", plus %d accepted in the schema" % accepted if accepted else ""))
     if not vault.contexts:
-        print("No context is listed in any wiki/<area>/_index.md, so trackers and decisions were not checked.")
+        print("No context is listed in any _index.md, so trackers and decisions were not checked.")
     for kind in KINDS:
         these = [x for x in found if x[0] == kind]
         if these:

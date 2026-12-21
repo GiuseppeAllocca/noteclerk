@@ -4,6 +4,10 @@
 
 noteclerk is an [Agent Skill](https://agentskills.io) for people who keep their notes in markdown, with or without Obsidian, and work on them with an AI agent such as Claude, Codex or Antigravity. You write, and the agent acts as a clerk that keeps track of where each piece of work stands, remembers what is still undecided and keeps everything linked, touching your own notes only as much as you allow. A short setup at the start adapts the whole thing to you, so a student preparing for exams and a developer working on side projects end up with different vaults built on the same method.
 
+## Who it is for
+
+It helps most if your notes are scattered across folders, or if you are starting from nothing and have exams, projects or clients to keep moving. If you already have a method you like, noteclerk leaves your folders where they are and adds only what is missing, such as a tracker and a log next to each piece of ongoing work. If your vault already keeps track of its own state, or is a collection of ideas with nothing to follow up, you probably don't need it, and the skill tells the agent to say so before proposing any change.
+
 ## What it looks like
 
 Say you come back from a lecture with the slides already in your exam folder, and you add your notes next to them.
@@ -18,7 +22,7 @@ Nothing changes until you say yes, and next week, when you ask where you stand w
 
 ## How your vault is organized
 
-Every exam, project or topic you care about gets its own folder, called a context, and everything about it lives there. Around your notes the agent keeps a few small files, some for the vault as a whole and some inside each context, and during setup it explains each one in plain words before creating anything.
+Every exam, project or topic you care about gets its own folder, called a context, and everything about it lives there. Around your notes the agent keeps a few small files, some for the vault as a whole and some inside each context, and during setup it explains each one in plain words before creating anything. This is the layout of a new vault, while in one you have already organized the same files go inside your own folders.
 
 ```
 your-vault/
@@ -128,7 +132,7 @@ Open your agent in the folder you want to use as a vault, either an empty one or
 Set up my vault with noteclerk
 ```
 
-The agent introduces itself, asks a few quick questions in your language (each with a sensible default you can accept with one word), shows you the list of files it will create and writes them only after you approve. The whole thing takes five to eight minutes and ends by proposing your first context. If you already have notes, it then offers to reorganize them into contexts one block at a time, without deleting or rewriting anything, which takes longer and can be stopped whenever you like.
+The agent introduces itself, asks a few quick questions in your language (each with a sensible default you can accept with one word), shows you the list of files it will create and writes them only after you approve. The whole thing takes five to eight minutes and ends by proposing your first context. If your notes are in no particular order, it then offers to group them into contexts one block at a time, without deleting or rewriting anything, which takes longer and can be stopped whenever you like. If they already follow a method of yours, the agent first tells you what noteclerk would really add and whether it is worth it, and moves nothing unless you ask.
 
 After that the skill stays installed and you just talk to your agent as usual. You can ask where you stand with an exam, drop a PDF in `raw/` and ask the agent to file it, have your notes reviewed against the slides, or say "that's it for today" to have the tracker, the log and the Dashboard brought up to date. If you prefer to call things by name, `noteclerk-close` closes a session and `noteclerk-check` checks the vault.
 
