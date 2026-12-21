@@ -6,8 +6,8 @@ The front door. What is in progress is in the [[Dashboard]]. From here you open 
 
 ## Areas
 
-- [[wiki/area/_index|Area]]
+<!-- one line per area: - [[wiki/area/_index|Area]] -->
 
 ## Maps
 
--
+<!-- one line per map: - [[Map name]] — topic -->

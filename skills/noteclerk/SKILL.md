@@ -1,6 +1,6 @@
 ---
 name: noteclerk
-description: Keeps a markdown or Obsidian second brain organized around the user's contexts (an exam, a project, a topic). Reads and updates context pages, trackers, session logs and the Dashboard, tracks open decisions until they are closed, and respects who owns each note. Use it whenever the user works in their vault, notes or second brain (setting it up, adding or reviewing notes, filing new material, asking where they stand on something, or closing a work session), even if they never say "noteclerk".
+description: Keeps a markdown or Obsidian second brain organized around the user's contexts (an exam, a project, a topic). Reads and updates context pages, trackers, session logs and the Dashboard, tracks open decisions until they are closed, and respects who owns each note. Use it whenever the user works in their vault, notes or second brain (setting it up, adding or reviewing notes, filing new material, asking where they stand on something, or closing a work session, also when they just say "that's it for today"), even if they never say "noteclerk".
 license: MIT
 ---
 
@@ -12,9 +12,9 @@ Every vault is different. The rules for this vault live in its **schema**, creat
 
 ## 1. Start: find the schema
 
-1. Look for the schema at the vault root, which is the folder you are in or the nearest parent folder that has one: the instruction file of the agent in use (`CLAUDE.md` for Claude, `GEMINI.md` for Gemini CLI) or `AGENTS.md`. If that file only points to another one, read the one it points to. A file is the schema only if it contains the heading `# Vault schema (noteclerk)`. If none of these files contains it, treat the vault as not set up and leave those files as they are, because they belong to the user or to another tool.
+1. Look for the schema at the vault root, which is the folder you are in or the nearest parent folder that has one: the instruction file of the agent in use (`CLAUDE.md` for Claude, `GEMINI.md` for Gemini CLI) or `AGENTS.md`. If that file only points to another one, read the one it points to. A file is the schema only if it contains the heading `# Vault schema (noteclerk)`; version 0.1.0 wrote `# Vault schema`, sometimes translated, so a file with that title that says it works with the noteclerk skill is the schema too, and you propose updating the heading. If none of these files contains it, treat the vault as not set up and leave those files as they are, because they belong to the user or to another tool.
 2. **Schema found**: read it in full before doing anything else in the vault, then follow it.
-3. **No schema**: say in one sentence that the vault is not set up yet and offer to set it up. If the user agrees, or asked for it, read `references/setup.md` and follow it. Never start the setup unless asked.
+3. **No schema**: do what the user asked without applying these rules, and say once, in one sentence, that noteclerk is not set up here and that you can set it up. If the user agrees, or asked for it, read `references/setup.md` and follow it. If you cannot read that file, or the templates, say so and stop instead of improvising a structure. Never start the setup unless asked.
 4. If the user only asked you to read or explain this skill, explain it and wait until they ask for the setup.
 
 ## 2. The building blocks
@@ -89,7 +89,7 @@ Never bring into the vault anything the schema excludes. If you find such materi
 
 ### Entering a context
 
-Read, in this order, the context page, the context's own rules file if there is one, the tracker and the first 50 lines of the log. Open anything else only when needed. If the context page or tracker is missing, offer to create them from the templates first.
+Read, in this order, the context page, the context's own rules file if there is one, the tracker and the first 50 lines of the log. Open anything else only when needed. If the context page or tracker is missing, offer to create them from the templates first. If notes in the folder changed on disk after the tracker's last update, and later than the tracker file itself (copying a vault gives every file the same date), say which ones and propose bringing the tracker up to date.
 
 About contexts:
 - The context page has the folder's name; if a note already has that name, put the type in front (`Exam Calculus.md`).
@@ -136,12 +136,20 @@ The context log puts the newest entry on top, because whoever picks up the work 
 
 ### Closing a session
 
-When the user wraps up ("that's it for today", "close the session", "check, update, save and close", or similar):
+What was done and decided goes into the vault, where the user and every other agent can find it. Your own memory feature does not replace the tracker and the log.
+
+When the user wraps up ("that's it for today", "close the session", "check, update, save and close", or similar), and only then: if they merely mention closing, or nothing was done or decided in this session, say so in one line and stop.
 1. Reconstruct the session: contexts touched, files changed, decisions made, decisions still open, new facts about the user. Compare the files actually changed on disk during the session with the ones you remember, which catches notes the user wrote that nobody has linked yet.
-2. Check the files touched. Everything done or decided is written down, no open decision sits outside its tracker, and what was written matches the sources it came from. Schema rules hold (`author:` on agent notes, names of new files, nothing out of `drafts/` without approval, originals untouched, privacy). New notes are linked from a context page, links work and trackers stay short. Propose missing links to files that explain a concept, without adding them.
+2. Check the files touched. Everything done or decided is written down, no open decision sits outside its tracker, and what was written matches the sources it came from. Schema rules hold (`author:` on agent notes, names of new files, nothing out of `drafts/` without approval, originals untouched, privacy). New notes are linked from a context page, links work and trackers stay short. Propose missing links to files that explain a concept, without adding them. If files were created, moved, renamed or deleted, run the script of the noteclerk-check skill if it is installed (only the script, not the whole check) and report only findings about the files touched in this session.
 3. Present one plan with the tracker, context log, context page, Dashboard line, area index if a context changed status and vault log if needed, plus every problem found in step 2 with its proposed fix. Write in the order above after approval, then run the step 2 checks again on the files you wrote.
-4. Propose, without writing it, any new fact about the user for their Profile.
+4. Propose, without writing it, any new fact about the user for their Profile. If the Dashboard says the last vault check was more than 7 days ago, or never, or does not say, offer one in a sentence (see "Checking the vault").
 5. Close with a short summary: files touched, files that should have been updated but weren't, what is still open and where to pick up next.
+
+### Checking the vault
+
+The noteclerk-check skill comes with a read-only script that finds forgotten decisions, trackers and Dashboard lines out of date, passed deadlines, broken links, files left in `raw/` or `drafts/` and notes nothing links to. Use that skill when the user asks for a check or accepts your offer. If it is not installed, say that it comes with noteclerk, and check by hand only the contexts touched in this session.
+
+The date of the last check lives in one place, the line "Last vault check" at the top of the Dashboard, under "Last updated". If the user does not want to be offered checks, write "off" there and stop offering them.
 
 ### The Profile
 

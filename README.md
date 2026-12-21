@@ -8,9 +8,11 @@ noteclerk is an [Agent Skill](https://agentskills.io) for people who keep their 
 
 Say you come back from a lecture with the slides already in your exam folder, and you add your notes next to them.
 
-> **You:** I finished lecture 5 and here are my notes. Update everything, please.
+> **You**<br>
+> I finished lecture 5 and here are my notes. Update everything, please.
 >
-> **Agent:** I checked your notes against the slides and found two points that conflict with slide 14, which I'd correct. Your paragraph on the second example isn't in the slides, so I'd keep it as it is and point it out as "not in the sources". I'd also link the new note from the exam page, mark lecture 5 as done in the tracker and add one open decision (exercises before or after lecture 6?), write today's entry in the session log and update your Dashboard line. Shall I go ahead?
+> **Agent**<br>
+> I checked your notes against the slides and found two points that conflict with slide 14, which I'd correct. Your paragraph on the second example isn't in the slides, so I'd keep it as it is and point it out as "not in the sources". I'd also link the new note from the exam page, mark lecture 5 as done in the tracker and add one open decision (exercises before or after lecture 6?), write today's entry in the session log and update your Dashboard line. Shall I go ahead?
 
 Nothing changes until you say yes, and next week, when you ask where you stand with that exam, the answer is already there.
 
@@ -68,9 +70,15 @@ Most second-brain skills, many of them built on Andrej Karpathy's [LLM Wiki](htt
 
 The other thing it cares about is the state of your work. Open decisions stay in their context's tracker until you close them, so an idea you forgot about doesn't quietly die in some file, and before changing the files it keeps, the agent shows you a short plan and waits for your approval.
 
+## Checking your vault
+
+Even a tidy vault drifts after a few busy weeks, so when you ask the agent to check your vault it runs a small script that looks at the state of your work first and at the links second. It notices decisions that have been open for weeks, trackers and Dashboard lines that no longer agree, deadlines that have passed, notes newer than their tracker, broken links, notes nothing links to and files forgotten in `raw/` or `drafts/`, and then the agent explains what it found in plain words and proposes what to fix.
+
+The script only reads your files, never goes online and needs nothing beyond Python 3.8 or later, while on a computer without Python the agent does a shorter check by hand and tells you what it left out. When something is fine the way it is you can say so once and it stops coming up, and if you don't want the agent to offer a check about once a week, when you close a session, you can turn that off too.
+
 ## Why you can trust it
 
-Your vault stays a folder of plain markdown files on your computer. noteclerk has no account, no database and no server, and it sends nothing anywhere, so the only thing that reads your notes is the AI agent you already use, under that agent's own terms. The skill tells the agent to show you a plan before it changes the files it keeps and to show you any file before deleting it, and your own notes are edited without asking only if you allow it. If you ever stop using noteclerk your notes are still ordinary files that any app can open.
+Your vault stays a folder of plain markdown files on your computer. noteclerk has no account, no database and no server, and it sends nothing anywhere, so the only thing that reads your notes is the AI agent you already use, under that agent's own terms. The skill tells the agent to show you a plan before it changes the files it keeps and to show you any file before deleting it, and your own notes are edited without asking only if you allow it. The script that checks your vault can only read, and its automated tests compare every file before and after a check to make sure that nothing has changed. If you ever stop using noteclerk your notes are still ordinary files that any app can open.
 
 You can pick between two modes. Light mode is the default and works as described above, while strict mode adds a safety net for those who want it, in which the agent saves a backup copy before it shortens a key file or deletes anything and checks afterwards that nothing was lost. You can switch at any time.
 
@@ -94,14 +102,23 @@ Open **Customize → Plugins**, choose **Add marketplace** and type `GiuseppeAll
 Run this in your terminal (it needs Node.js).
 
 ```
-npx skills add GiuseppeAllocca/noteclerk --skill noteclerk -g
+npx skills add GiuseppeAllocca/noteclerk --skill noteclerk --skill noteclerk-check --skill noteclerk-close -g
 ```
 
-The `-g` flag installs the skill at the user level instead of inside the vault, which keeps your notes folder clean, and you can add `-a codex` or `-a antigravity` to pick a specific agent.
+The command installs noteclerk together with its two companions, `noteclerk-check` for checking the vault and `noteclerk-close` for closing a session. The `-g` flag puts them at the user level instead of inside the vault, which keeps your notes folder clean, and you can add `-a codex` or `-a antigravity` to pick a specific agent.
 
 ### By hand
 
-Download this repository (the green Code button, then Download ZIP) and copy the `skills/noteclerk/` folder into your agent's skills folder, which is `~/.claude/skills/` for Claude Code, `~/.agents/skills/` for Codex and `~/.gemini/config/skills/` for Antigravity, so that you end up with `.../skills/noteclerk/SKILL.md`. Then restart the agent.
+Download this repository (the green Code button, then Download ZIP) and copy the three folders inside `skills/` into your agent's skills folder, which is `~/.claude/skills/` for Claude Code, `~/.agents/skills/` for Codex and `~/.gemini/config/skills/` for Antigravity, so that you end up with `.../skills/noteclerk/SKILL.md` and the other two next to it. Then restart the agent.
+
+### Updating from 0.1
+
+Your vault keeps working as it is, and if you set it up with the very first version the agent will simply offer to update the heading of your rules file. If you installed noteclerk with `npx` you only need to run the install command again, while in Claude Code you update it by typing these two commands in your terminal and restarting.
+
+```
+claude plugin marketplace update noteclerk
+claude plugin update noteclerk@noteclerk
+```
 
 ## First run
 
@@ -113,15 +130,13 @@ Set up my vault with noteclerk
 
 The agent introduces itself, asks a few quick questions in your language (each with a sensible default you can accept with one word), shows you the list of files it will create and writes them only after you approve. The whole thing takes five to eight minutes and ends by proposing your first context. If you already have notes, it then offers to reorganize them into contexts one block at a time, without deleting or rewriting anything, which takes longer and can be stopped whenever you like.
 
-After that the skill stays installed and you just talk to your agent as usual. You can ask where you stand with an exam, drop a PDF in `raw/` and ask the agent to file it, have your notes reviewed against the slides, or say "that's it for today" to have the tracker, the log and the Dashboard brought up to date.
+After that the skill stays installed and you just talk to your agent as usual. You can ask where you stand with an exam, drop a PDF in `raw/` and ask the agent to file it, have your notes reviewed against the slides, or say "that's it for today" to have the tracker, the log and the Dashboard brought up to date. If you prefer to call things by name, `noteclerk-close` closes a session and `noteclerk-check` checks the vault.
 
 ## Good to know
 
 Obsidian is optional. With it you get short `[[links]]` and the graph view, and without it the agent uses standard markdown links. In both cases the agent fixes the links itself whenever it moves or renames a file, because Obsidian only does that for the files you move inside the app.
 
 If you use Gemini CLI, which reads `GEMINI.md` instead of `AGENTS.md`, the setup keeps your rules in `GEMINI.md`, or makes it point to them if you use several agents. Codex may open a folder that isn't a Git repository as read-only, so give it write access to your vault (this comes from the Codex documentation, and I haven't tested it myself).
-
-A weekly check of the whole vault, with a script that finds broken links, forgotten decisions and stale files, is planned for the next version.
 
 ## License
 

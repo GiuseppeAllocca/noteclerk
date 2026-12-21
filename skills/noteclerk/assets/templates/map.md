@@ -10,6 +10,4 @@ created: YYYY-MM-DD
 
 One line on what this map covers.
 
-<!-- Links only, each with a label saying what is there and in which context. No rewritten text. -->
-
-- [[Note#Section]] — what is there (context)
+<!-- Links only, each with a label saying what is there and in which context. No rewritten text: - [[Note#Section]] — what is there (context) -->

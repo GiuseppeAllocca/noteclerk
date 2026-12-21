@@ -2,7 +2,7 @@
 
 <!-- Written by noteclerk during setup from the user's answers. Replace every {{...}}; delete the comments. Keep the heading above in English and exactly as it is, because the skill uses it to recognize the schema. Translate the text and the names of the files the user reads (Dashboard, Index, Profile); structural names and front-matter keys and values stay in English. The user can change any rule; the agent changes this file only with a plan and the user's yes. -->
 
-This folder is {{USER_NAME}}'s second brain. The user writes; the agent keeps everything in order with the noteclerk skill, which holds the method. This file holds the choices. When they disagree, this file wins.
+This folder is {{USER_NAME}}'s second brain. The user writes; the agent keeps everything in order with the noteclerk skill, which holds the method. This file holds the choices. When they disagree, this file wins. Load the noteclerk skill before working in this folder.
 
 Language: {{LANGUAGE}}. Paths are relative to this folder.
 
@@ -49,4 +49,4 @@ A context is an exam, a course, a project or a topic. Everything about it lives 
 5. Originals in `materials/` are never modified.
 6. New file names: readable, no emoji, no `# | ^ : %% [[ ]]`; dated files as `YYYY-MM-DD Title.md`; dates always `YYYY-MM-DD`.
 7. Open decisions live in the context's tracker until closed.
-8. At the end of a session, update the tracker, context page, context log and Dashboard line of each context touched (plus the area index if a status changed and the vault log for operations on the vault), and list the files touched.
+8. When the user signals they are done, even in passing ("that's it for today"), load the noteclerk skill and close the session before saying goodbye. What was done and decided goes into the vault, not into the agent's own memory. After the user's yes, update the tracker, context page, context log and Dashboard line of each context touched (plus the area index if a status changed and the vault log for operations on the vault), and list the files touched.

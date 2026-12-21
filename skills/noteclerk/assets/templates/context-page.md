@@ -20,8 +20,7 @@ A few lines on what this is.
 
 ## Map
 
-<!-- optional: one line per file or folder, with what it holds -->
-- [[File name]] — what it holds
+<!-- one line per note, file or folder: - [[File name]] — what it holds -->
 
 ## Links
 

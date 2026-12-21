@@ -77,7 +77,7 @@ Show the list with one plain sentence each, adapted to their answers and languag
 ## 6. Plan, yes, write
 
 1. One plan with every folder and file, marked **new**. In an existing vault, no existing file is ever overwritten: for each file that already has the same name, propose in the plan whether to keep it, merge it or rename the new one, and state that no existing note changes in this step. For the schema file itself, keeping both or renaming the new one would leave the skill unable to find its rules, so propose merging the schema into the existing file, with the heading `# Vault schema (noteclerk)` kept as it is.
-2. After the yes, create everything from `assets/templates/`. Translate headings and template text into the vault's language, and translate the names of the files the user reads (for example "Dashboard" becomes "Cruscotto" in Italian), updating the links to match. Structural names (`wiki/`, `raw/`, `drafts/`, `materials/`, `backups/`, `templates/`, `TRACKER.md`, `_index.md`, `log.md`) and front-matter keys and values stay in English, and so does the schema's heading `# Vault schema (noteclerk)`, which is how the skill recognizes the schema. Remove the HTML comments from the files the user will use right away (schema, Dashboard, Index, Profile, `log.md`, area indexes), but keep them in the copies in `templates/`, where they explain how to fill in each new page.
+2. After the yes, create everything from `assets/templates/`. Translate headings and template text into the vault's language, and translate the names of the files the user reads (for example "Dashboard" becomes "Cruscotto" in Italian), updating the links to match. Structural names (`wiki/`, `raw/`, `drafts/`, `materials/`, `backups/`, `templates/`, `TRACKER.md`, `_index.md`, `log.md`) and front-matter keys and values stay in English, and so does the schema's heading `# Vault schema (noteclerk)`, which is how the skill recognizes the schema. Remove the HTML comments from the files the user will use right away (schema, Dashboard, Index, Profile, `log.md`, area indexes), but keep them in the copies in `templates/`, where they explain how to fill in each new page. A comment with an example line (for example `one line per area: …`) shows the format of the lines to write in its place; with nothing to list yet, leave the section empty.
 
 | Template | Becomes |
 |---|---|
@@ -92,7 +92,7 @@ Show the list with one plain sentence each, adapted to their answers and languag
 
 Also create the empty folders `raw/` and `wiki/maps/`. The `backups/` folder is created only in strict mode, the first time it is needed.
 
-3. Re-read what you wrote and check that every link resolves.
+3. Re-read what you wrote and check that every link resolves. If the noteclerk-check skill is installed, run its script: a vault just set up should give no findings about the files you created, so fix any that appear, then write today's date in "Last vault check" at the top of the Dashboard.
 
 ## 7. Reorganizing an existing vault
 
@@ -100,10 +100,10 @@ Right after setup, in the same session, if the vault already had notes:
 1. Warn first: "Your vault has about N files, so reorganizing takes longer than the setup. We can do it now in blocks, and stop whenever you like."
 2. Propose a mapping, one context at a time, saying which existing folders and notes become which contexts. Nothing is rewritten, and notes keep their names and content.
 3. For each block, show a plan (moves, new context page, tracker, links to update), wait for the yes, then do the moves with the links updated in the same block. Never delete anything. In strict mode, put a zip of the folders involved in `backups/` before the first block.
-4. Record each block in the vault log.
+4. Record each block in the vault log, then run the noteclerk-check script again, if it is installed, to catch the links broken by the moves.
 
 ## 8. Finish
 
 1. Propose the first context from what the user said they are working on (step 2), with its plan: "You told me you're working on X. Shall I create its context now?" If they skipped that question, ask what they are working on.
 2. Add one line on backups: if the vault folder has no backup yet, recommend one in a sentence, without configuring anything.
-3. Mention in one line that any choice can be changed later by asking.
+3. Mention in one line that any choice can be changed later by asking, and that at the end of a session you will offer a check of the whole vault about once a week, which can be turned off.

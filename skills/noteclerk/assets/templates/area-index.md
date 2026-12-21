@@ -6,4 +6,4 @@ Back to the [[Index]].
 
 ## Contexts
 
-- [[Context page]] — description · status
+<!-- one line per context: - [[Context page]] — description · status -->
