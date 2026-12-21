@@ -392,8 +392,8 @@ def find_schema(start):
 
 
 def main():
-    if hasattr(sys.stdout, "reconfigure"):  # a Windows console may not be UTF-8
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    for stream in (sys.stdout, sys.stderr):  # a Windows console may not be UTF-8
+        stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("vault", nargs="?", default=".", help="the vault folder (default: the current one)")
     ap.add_argument("--all", action="store_true", help="print every finding, not the first %d per kind" % SHOWN)
